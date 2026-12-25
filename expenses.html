@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>Property Expenses</h1>
+
+<a class="btn" href="{{ url_for('add_expense') }}">+ Add Expense</a>
+
+<table>
+<tr>
+    <th>Description</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Date</th>
+</tr>
+
+{% for e in expenses %}
+<tr>
+    <td>{{ e.description }}</td>
+    <td>{{ e.category }}</td>
+    <td>KSh {{ "%.2f"|format(e.amount) }}</td>
+    <td>{{ e.expense_date }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

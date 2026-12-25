@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>Rent Payments</h1>
+
+<a class="btn" href="{{ url_for('add_payment') }}">+ Record Payment</a>
+
+<table>
+<tr>
+    <th>Tenant</th>
+    <th>Amount</th>
+    <th>Month</th>
+    <th>Date</th>
+    <th>Method</th>
+    <th>Reference</th>
+</tr>
+
+{% for p in payments %}
+<tr>
+    <td>{{ p.full_name }}</td>
+    <td>KSh {{ "%.2f"|format(p.amount) }}</td>
+    <td>{{ p.payment_month }}</td>
+    <td>{{ p.payment_date }}</td>
+    <td>{{ p.method }}</td>
+    <td>{{ p.reference }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

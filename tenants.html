@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>Tenants Management</h1>
+
+<a class="btn" href="{{ url_for('add_tenant') }}">+ Register Tenant</a>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Property</th>
+    <th>House</th>
+    <th>Rent</th>
+    <th>Action</th>
+</tr>
+
+{% for t in tenants %}
+<tr>
+    <td>{{ t.full_name }}</td>
+    <td>{{ t.phone }}</td>
+    <td>{{ t.property_name or 'N/A' }}</td>
+    <td>{{ t.house_no }}</td>
+    <td>KSh {{ "%.2f"|format(t.rent) }}</td>
+    <td>
+        <form method="POST"
+        action="{{ url_for('delete_tenant', id=t.id) }}"
+        onsubmit="return confirm('Delete tenant?')">
+            <button class="danger">Delete</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

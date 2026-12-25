@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>Properties</h1>
+
+<a class="btn" href="{{ url_for('add_property') }}">+ Add Property</a>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Property</th>
+    <th>Address</th>
+    <th>Location</th>
+    <th>Action</th>
+</tr>
+
+{% for p in properties %}
+<tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.address }}</td>
+    <td>{{ p.location }}</td>
+    <td>
+        <form method="POST"
+        action="{{ url_for('delete_property', id=p.id) }}"
+        onsubmit="return confirm('Delete property?')">
+            <button class="danger">Delete</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

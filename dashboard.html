@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p>Welcome to your rental management system.</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>Properties</h3>
+        <h2>{{ properties }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Tenants</h3>
+        <h2>{{ tenants }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Income</h3>
+        <h2>KSh {{ "%.2f"|format(income) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Expenses</h3>
+        <h2>KSh {{ "%.2f"|format(expenses) }}</h2>
+    </div>
+  
+  
+</div>
+
+<h2>Quick Actions</h2>
+<div class="actions">
+    <a href="{{ url_for('add_property') }}">+ Add Property</a>
+    <a href="{{ url_for('add_tenant') }}">+ Register Tenant</a>
+    <a href="{{ url_for('add_payment') }}">+ Record Payment</a>
+    <a href="{{ url_for('add_expense') }}">+ Add Expense</a>
+</div>
+{% endblock %}
+

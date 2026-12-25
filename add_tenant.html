@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h1>Register Tenant</h1>
+
+<form method="POST">
+
+    <label>Full Name</label>
+    <input type="text" name="full_name" required>
+
+    <label>Phone Number</label>
+    <input type="tel" name="phone" required>
+
+    <label>Email</label>
+    <input type="email" name="email">
+
+    <label>Property</label>
+    <select name="property_id" required>
+        <option value="">Select Property</option>
+        {% for p in properties %}
+        <option value="{{ p.id }}">{{ p.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>House Number</label>
+    <input type="text" name="house_no" required>
+
+    <label>Monthly Rent (KSh)</label>
+    <input type="number" name="rent" min="1" step="0.01" required>
+
+    <label>Move-in Date</label>
+    <input type="date" name="move_in" value="{{ today }}" required>
+
+    <button type="submit">Register Tenant</button>
+</form>
+{% endblock %}
